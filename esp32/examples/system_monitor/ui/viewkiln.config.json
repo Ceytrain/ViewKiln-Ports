@@ -1,0 +1,6 @@
+{
+  "name": "monitor",
+  "frontend": "web",
+  "entry": "App.tsx",
+  "target": { "width": 800, "height": 480, "colorFormat": "rgb565", "strict": true }
+}

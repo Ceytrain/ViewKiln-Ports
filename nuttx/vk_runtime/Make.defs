@@ -1,0 +1,12 @@
+############################################################################
+# apps/graphics/vk_runtime/Make.defs
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Ceytrain
+#
+############################################################################
+
+ifneq ($(CONFIG_GRAPHICS_VK_RUNTIME),)
+CONFIGURED_APPS += $(APPDIR)/graphics/vk_runtime
+endif

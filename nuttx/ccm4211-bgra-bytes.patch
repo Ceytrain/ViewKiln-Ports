@@ -1,0 +1,30 @@
+--- a/arch/arm/include/ccm4211/dma2d.h
++++ b/arch/arm/include/ccm4211/dma2d.h
+@@ -126,4 +126,11 @@
+
++/* Little-endian byte order B,G,R,A, packed word 0xAARRGGBB. */
++#define CCM4211_DMA2D_HAS_BGRA_BYTES_BLEND 1
++int ccm4211_dma2d_blend_bgra_bytes(uintptr_t fg, uint16_t fg_stride_px,
++                                   uintptr_t bg, uint16_t bg_stride_px,
++                                   uintptr_t dst, uint16_t dst_stride_px,
++                                   uint16_t w, uint16_t h, uint8_t alpha);
++
+ /* Composite a tinted A8 mask over RGB565 in place. RGB is 0xRRGGBB. */
+ #define CCM4211_DMA2D_HAS_A8_BLEND 1
+ int ccm4211_dma2d_blend_a8(uintptr_t mask, uint16_t mask_stride,
+--- a/arch/arm/src/ccm4211/ccm4211_dma2d.c
++++ b/arch/arm/src/ccm4211/ccm4211_dma2d.c
+@@ -421,3 +421,13 @@
+                             dst_rgb565, dst_stride_px, w, h, alpha,
+                             CCM4211_DMA2D_CM_BGRA8888, 0);
++}
++
++int ccm4211_dma2d_blend_bgra_bytes(uintptr_t fg, uint16_t fg_stride_px,
++                                   uintptr_t bg, uint16_t bg_stride_px,
++                                   uintptr_t dst, uint16_t dst_stride_px,
++                                   uint16_t w, uint16_t h, uint8_t alpha)
++{
++  return blend_mask_or_bgra(fg, fg_stride_px, bg, bg_stride_px,
++                            dst, dst_stride_px, w, h, alpha,
++                            CCM4211_DMA2D_CM_ARGB8888, 0);
+ }

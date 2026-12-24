@@ -1,0 +1,27 @@
+menu "ViewKiln Device Runtime"
+
+    config VK_ENABLE_HMR
+        bool "Enable Live Hot-Reload & Device Transport (HMR)"
+        default y
+        help
+            Enable live VK App push over USB-Serial-JTAG, UART, or Custom transport.
+            Disable (n) to omit the development receiver. Partition boot and
+            customer-managed upgrades require their own storage policy.
+
+    config VK_DEV_MODE
+        bool "Enable Developer Mode (Device Info Manifest & Live FPS Telemetry)"
+        depends on VK_ENABLE_HMR
+        default y
+        help
+            Expose live device metadata, exported capability list, and 1 Hz FPS
+            telemetry stream to ViewKiln CLI and Studio. Disable in production.
+
+    config VK_SYSTEM_METRICS
+        bool "Provide system clock, heap and task count module"
+        default n
+
+    config VK_TOUCH_INPUT
+        bool "Allow touch from the display driver"
+        default y
+
+endmenu

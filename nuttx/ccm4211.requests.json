@@ -1,0 +1,94 @@
+{
+  "tileBytes": 32768,
+  "alignment": 4,
+  "placement": {
+    "sourceMemory": "psram",
+    "destinationMemory": "psram",
+    "sourceAlignment": 4
+  },
+  "requestCosts": {
+    "version": 1,
+    "scope": "syncFullCanvasRgb565",
+    "captureSha256": "5105e737b5dae1e840910da50eef72bc24b007468213532900b1cecc20ffffaa",
+    "binarySha256": "14a4899b38c51457db9051d89ed19410564f62badc0e955e3924b5555de4f129",
+    "policy": "auto",
+    "sourceMemory": "psram",
+    "destinationMemory": "psram",
+    "stridePixels": 240,
+    "alignment": 4,
+    "points": [
+      {
+        "operator": "copyRgb565",
+        "width": 240,
+        "height": 36,
+        "iterations": 82,
+        "meanNs": 186311,
+        "upperNs": 187098,
+        "maxError": 0
+      },
+      {
+        "operator": "copyRgb565",
+        "width": 240,
+        "height": 68,
+        "iterations": 82,
+        "meanNs": 348406,
+        "upperNs": 350508,
+        "maxError": 0
+      },
+      {
+        "operator": "fillOpaque",
+        "width": 90,
+        "height": 1,
+        "iterations": 82,
+        "meanNs": 4482,
+        "upperNs": 4935,
+        "maxError": 0
+      },
+      {
+        "operator": "fillOpaque",
+        "width": 96,
+        "height": 1,
+        "iterations": 82,
+        "meanNs": 4404,
+        "upperNs": 5168,
+        "maxError": 0
+      },
+      {
+        "operator": "fillOpaque",
+        "width": 120,
+        "height": 1,
+        "iterations": 82,
+        "meanNs": 4650,
+        "upperNs": 6385,
+        "maxError": 0
+      },
+      {
+        "operator": "fillOpaque",
+        "width": 144,
+        "height": 1,
+        "iterations": 82,
+        "meanNs": 4608,
+        "upperNs": 7082,
+        "maxError": 0
+      },
+      {
+        "operator": "blendRgb565A8",
+        "width": 240,
+        "height": 36,
+        "iterations": 82,
+        "meanNs": 4406384,
+        "upperNs": 4445858,
+        "maxError": 0
+      },
+      {
+        "operator": "blendRgb565A8",
+        "width": 240,
+        "height": 68,
+        "iterations": 82,
+        "meanNs": 8334169,
+        "upperNs": 8382042,
+        "maxError": 0
+      }
+    ]
+  }
+}

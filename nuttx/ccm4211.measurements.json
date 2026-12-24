@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "source": {
+    "board": "vk-evb-2612",
+    "clock": "OSC400M_HZ=400000000 (config, core clock not measured)",
+    "command": "vk_runtime --bench",
+    "date": "2026-12-12",
+    "firmware": "NuttX 0.0.0 e43bb165-dirty Dec 12 2026 14:17:13 arm vk-evb-2612",
+    "localBinarySha256": "1578748dd0afc0bcb256d25037332211083f0084df2245c3c2cf7f9a1c85ec4c",
+    "localConfigSha256": "8433dbf16e640b96554fba940b562c0bf42d154f4fb83ff3f75c90c66ab10ff8",
+    "protocol": "square-v1",
+    "target": "CCM4211",
+    "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 15.2.1 20251203",
+    "captureSha256": "dd1134260250a9938d27ae8c6f81c8b7b72eb5e14f7549f142a3a554ba76832c"
+  },
+  "windows": 5,
+  "series": [
+    {
+      "backend": "software",
+      "operator": "maskA8",
+      "opacity": 128,
+      "destination": "rgb565",
+      "sourceMemory": "psram",
+      "destinationMemory": "psram",
+      "alignment": 64,
+      "stride": "packed",
+      "sync": "blockingIncludingWait",
+      "observedMaxError": 0,
+      "points": [
+        {
+          "width": 4,
+          "height": 4,
+          "iterations": 200,
+          "medianNs": 8100,
+          "minNs": 7900,
+          "maxNs": 8100
+        },
+        {
+          "width": 8,
+          "height": 8,
+          "iterations": 200,
+          "medianNs": 32100,
+          "minNs": 32000,
+          "maxNs": 32200
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "iterations": 200,
+          "medianNs": 126300,
+          "minNs": 126200,
+          "maxNs": 126300
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "iterations": 200,
+          "medianNs": 500900,
+          "minNs": 500800,
+          "maxNs": 501000
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "iterations": 32,
+          "medianNs": 2005500,
+          "minNs": 2004900,
+          "maxNs": 2005600
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "iterations": 32,
+          "medianNs": 8005000,
+          "minNs": 8004200,
+          "maxNs": 8006100
+        }
+      ]
+    },
+    {
+      "backend": "dma2d",
+      "operator": "maskA8",
+      "opacity": 128,
+      "destination": "rgb565",
+      "sourceMemory": "psram",
+      "destinationMemory": "psram",
+      "alignment": 64,
+      "stride": "packed",
+      "sync": "blockingIncludingWait",
+      "observedMaxError": 1,
+      "points": [
+        {
+          "width": 4,
+          "height": 4,
+          "iterations": 200,
+          "medianNs": 5500,
+          "minNs": 5400,
+          "maxNs": 5700
+        },
+        {
+          "width": 8,
+          "height": 8,
+          "iterations": 200,
+          "medianNs": 6900,
+          "minNs": 6900,
+          "maxNs": 7000
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "iterations": 200,
+          "medianNs": 13000,
+          "minNs": 13000,
+          "maxNs": 13100
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "iterations": 200,
+          "medianNs": 31200,
+          "minNs": 31100,
+          "maxNs": 31300
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "iterations": 32,
+          "medianNs": 107300,
+          "minNs": 107200,
+          "maxNs": 107500
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "iterations": 32,
+          "medianNs": 422800,
+          "minNs": 422500,
+          "maxNs": 423300
+        }
+      ]
+    },
+    {
+      "backend": "dma2d",
+      "operator": "fillOpaque",
+      "opacity": 255,
+      "destination": "rgb565",
+      "sourceMemory": null,
+      "destinationMemory": "psram",
+      "alignment": 64,
+      "stride": "packed",
+      "sync": "blockingIncludingWait",
+      "observedMaxError": null,
+      "points": [
+        {
+          "width": 4,
+          "height": 4,
+          "iterations": 200,
+          "medianNs": 2700,
+          "minNs": 2700,
+          "maxNs": 3000
+        },
+        {
+          "width": 8,
+          "height": 8,
+          "iterations": 200,
+          "medianNs": 1500,
+          "minNs": 1500,
+          "maxNs": 1500
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "iterations": 200,
+          "medianNs": 2400,
+          "minNs": 2400,
+          "maxNs": 2400
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "iterations": 200,
+          "medianNs": 6300,
+          "minNs": 6200,
+          "maxNs": 6500
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "iterations": 32,
+          "medianNs": 22500,
+          "minNs": 22400,
+          "maxNs": 22600
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "iterations": 32,
+          "medianNs": 87600,
+          "minNs": 87100,
+          "maxNs": 88700
+        }
+      ]
+    },
+    {
+      "backend": "dma2d",
+      "operator": "copyRgb565",
+      "opacity": 255,
+      "destination": "rgb565",
+      "sourceMemory": "psram",
+      "destinationMemory": "psram",
+      "alignment": 64,
+      "stride": "packed",
+      "sync": "blockingIncludingWait",
+      "observedMaxError": null,
+      "points": [
+        {
+          "width": 4,
+          "height": 4,
+          "iterations": 200,
+          "medianNs": 4100,
+          "minNs": 4000,
+          "maxNs": 4200
+        },
+        {
+          "width": 8,
+          "height": 8,
+          "iterations": 200,
+          "medianNs": 3900,
+          "minNs": 3900,
+          "maxNs": 3900
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "iterations": 200,
+          "medianNs": 8100,
+          "minNs": 8100,
+          "maxNs": 8100
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "iterations": 200,
+          "medianNs": 20700,
+          "minNs": 20700,
+          "maxNs": 20800
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "iterations": 32,
+          "medianNs": 81100,
+          "minNs": 81100,
+          "maxNs": 81200
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "iterations": 32,
+          "medianNs": 321300,
+          "minNs": 321100,
+          "maxNs": 322000
+        }
+      ]
+    },
+    {
+      "backend": "dma2d",
+      "operator": "blendBgra",
+      "opacity": 128,
+      "destination": "rgb565",
+      "sourceMemory": "psram",
+      "destinationMemory": "psram",
+      "alignment": 64,
+      "stride": "packed",
+      "sync": "blockingIncludingWait",
+      "observedMaxError": null,
+      "points": [
+        {
+          "width": 4,
+          "height": 4,
+          "iterations": 200,
+          "medianNs": 5500,
+          "minNs": 5500,
+          "maxNs": 5600
+        },
+        {
+          "width": 8,
+          "height": 8,
+          "iterations": 200,
+          "medianNs": 7300,
+          "minNs": 7200,
+          "maxNs": 7500
+        },
+        {
+          "width": 16,
+          "height": 16,
+          "iterations": 200,
+          "medianNs": 15300,
+          "minNs": 15300,
+          "maxNs": 15400
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "iterations": 200,
+          "medianNs": 41000,
+          "minNs": 40900,
+          "maxNs": 41200
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "iterations": 32,
+          "medianNs": 170000,
+          "minNs": 169800,
+          "maxNs": 171100
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "iterations": 32,
+          "medianNs": 670900,
+          "minNs": 670600,
+          "maxNs": 671000
+        }
+      ]
+    }
+  ]
+}

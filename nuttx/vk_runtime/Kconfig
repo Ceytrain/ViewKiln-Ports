@@ -1,0 +1,88 @@
+############################################################################
+# apps/graphics/vk_runtime/Kconfig
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Author: Ceytrain
+#
+############################################################################
+
+config GRAPHICS_VK_RUNTIME
+	bool "ViewKiln MCU runtime"
+	default n
+	depends on VIDEO_FB || LCD_DEV
+	---help---
+		Run the ViewKiln runtime on a framebuffer (/dev/fb0) or LCD
+		character device (/dev/lcd0). The default CMake build embeds a fixed UI.
+
+if GRAPHICS_VK_RUNTIME
+
+config GRAPHICS_VK_RUNTIME_PROGNAME
+	string "Program name"
+	default "vk_runtime"
+
+config GRAPHICS_VK_RUNTIME_PRIORITY
+	int "Task priority"
+	default 50
+
+config GRAPHICS_VK_RUNTIME_STACKSIZE
+	int "UI task stack in bytes (0 selects a starting budget)"
+	default 0
+	---help---
+		Use 8 KiB for a simple fixed UI, 16 KiB for a fixed UI with
+		possible nested painting. The development receiver defaults
+		to 8 KiB. Check peak stack use with the actual BSP and UI.
+
+
+config GRAPHICS_VK_RUNTIME_ENABLE_HMR
+	bool "Receive replaceable apps over a dedicated development channel"
+	default n
+	select FILE_STREAM
+	---help---
+		Requires a dedicated terminal and enough heap for the receive,
+		render and application buffers. Disable for the fixed offline app.
+
+if GRAPHICS_VK_RUNTIME_ENABLE_HMR
+
+config GRAPHICS_VK_RUNTIME_SERIAL_PATH
+	string "Dedicated primary terminal (UART or USB CDC)"
+	default "/dev/ttyS0"
+
+config GRAPHICS_VK_RUNTIME_USB_PATH
+	string "Optional second USB terminal, empty disables it"
+	depends on CDCACM
+	default ""
+
+config GRAPHICS_VK_RUNTIME_PFB_KB
+	int "PFB tile buffer size (KiB)"
+	default 32
+	range 4 128
+	---help---
+		Size of the Partial Frame Buffer (PFB) tile used to compose dirty
+		rectangles before presenting to the display.  Lower values (4-8 KiB)
+		fit small SRAM-only MCUs; 32 KiB maximizes DMA2D throughput.
+
+config GRAPHICS_VK_RUNTIME_BLOB_KB
+	int "HMR receive buffer size (KiB)"
+	default 256
+	range 16 1024
+
+config GRAPHICS_VK_RUNTIME_ARENA_MIN_KB
+	int "Minimum ViewKiln arena size (KiB, 0 uses package demand)"
+	default 0
+	range 0 512
+
+config GRAPHICS_VK_RUNTIME_DEV_MODE
+	bool "Enable Developer Mode (Manifest Info & Telemetry)"
+	default y
+
+config GRAPHICS_VK_RUNTIME_PERSIST_PATH
+	string "Persisted VK App bundle path (empty to disable)"
+	default ""
+	---help---
+		Optional filesystem path (e.g. /data/vk_app.vkp) for boot loading
+		for persistence (write .tmp + rename).
+
+endif
+
+endif

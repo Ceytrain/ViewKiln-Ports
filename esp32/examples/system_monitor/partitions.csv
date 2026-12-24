@@ -1,0 +1,7 @@
+# ViewKiln ESP32-S3 8MB Flash Partition Table (2MB factory app + 512KB ui_a + 2MB vk_assets)
+# Name,   Type, SubType, Offset,   Size, Flags
+nvs,      data, nvs,     0x9000,   0x6000,
+phy_init, data, phy,     0xf000,   0x1000,
+factory,  app,  factory, 0x10000,  0x200000,
+ui_a,     data, 0x82,    0x210000, 0x80000,
+vk_assets,data, 0x83,    0x290000, 0x200000,
